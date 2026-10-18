@@ -121,15 +121,18 @@
   }
 
   function retireHtml(nest) {
-    var annual = nest * 0.04, monthly = annual / 12, rate = (state.rate || 0) / 100;
-    var bal = nest, runOut = 0, YEARS = 30;
-    for (var y = 1; y <= YEARS; y++) { bal = bal * (1 + rate) - annual; if (bal <= 0) { runOut = y; bal = 0; break; } }
+    // Retirement runs on its own assumptions, not the growth rate above: a more cautious
+    // portfolio grows 5% a year and the withdrawal rises 3% a year with inflation.
+    var annual = nest * 0.04, monthly = annual / 12, GROWTH = 0.05, INFLATION = 0.03;
+    var bal = nest, draw = annual, runOut = 0, YEARS = 30;
+    for (var y = 1; y <= YEARS; y++) { bal = bal * (1 + GROWTH) - draw; draw *= 1 + INFLATION; if (bal <= 0) { runOut = y; bal = 0; break; } }
+    var real = bal / Math.pow(1 + INFLATION, YEARS);
     var tail = runOut
-      ? "Growing at " + (state.rate || 0) + "% while you withdraw 4%, your money would run out around <b>year " + runOut + "</b> of retirement (about age " + (65 + runOut) + ")."
-      : "Growing at " + (state.rate || 0) + "% while you withdraw 4%, after a 30-year retirement (about age 65 to 95) you would still have about <b>" + money(bal) + "</b> left.";
-    return "In retirement, a common guideline is to withdraw about <b>4%</b> a year. On this nest egg that is:" +
+      ? "Your money would run out around <b>year " + runOut + "</b> of retirement (about age " + (65 + runOut) + ")."
+      : "Your money would last a full 30-year retirement (about age 65 to 95), with about <b>" + money(real) + "</b> left in the money of your first retirement year.";
+    return "In retirement, a common guideline is to withdraw about <b>4%</b> in the first year, then raise it each year to keep up with rising prices. On this nest egg that starts at:" +
       '<div class="rbig">' + money(annual) + " / year  <span>(" + money(monthly) + " / month)</span></div>" +
-      tail + '<div class="hint" style="margin-top:8px">Simplified: this does not adjust your withdrawals for inflation.</div>';
+      tail + '<div class="hint" style="margin-top:8px">Assumes 5% yearly growth in retirement and 3% inflation. The 4% rule is built to make your money last, not to grow it.</div>';
   }
 
   function moneyField(key, label, val) {
