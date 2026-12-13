@@ -78,7 +78,7 @@ select.freq:focus{border-color:var(--accent)}
 .btn{
   display:block;width:100%;text-align:center;font-size:16px;font-weight:700;
   padding:14px;border:none;border-radius:12px;cursor:pointer;
-  background:var(--accent);color:#06301f;margin-top:8px;
+  background:var(--accent);color:var(--accent-text,#06301f);margin-top:8px;
 }
 .btn:active{transform:translateY(1px)}
 .btn.secondary{background:#fff;color:var(--primary);border:1.5px solid var(--line)}

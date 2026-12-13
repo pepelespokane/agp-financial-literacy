@@ -10,13 +10,26 @@
     ecu:     { name: "East Carolina",   primary: "#592C82", accent: "#FDC82F" },
     ccu:     { name: "Coastal Carolina",primary: "#006F71", accent: "#A27752" },
     gonzaga: { name: "Gonzaga",         primary: "#041E42", accent: "#C8102E" },
-    shsu:    { name: "Sam Houston",     primary: "#F56423", accent: "#10243F" }
+    shsu:    { name: "Sam Houston",     primary: "#F56423", accent: "#10243F" },
+    gmu:     { name: "George Mason",    primary: "#005239", accent: "#FFC733", accentText: "#1A1A1A" },
+    ju:      { name: "Jacksonville",    primary: "#004D40", accent: "#AB9767", accentText: "#1A1A1A" },
+    presby:  { name: "Presbyterian",    primary: "#0033A0", accent: "#9D2235", accentText: "#FFFFFF" },
+    csu:     { name: "Chicago State",   primary: "#0D5540", accent: "#7BBA4C", accentText: "#1A1A1A" },
+    wagner:  { name: "Wagner",          primary: "#004331", accent: "#AA8E3C", accentText: "#1A1A1A" },
+    bryant:  { name: "Bryant",          primary: "#000000", accent: "#B4975A", accentText: "#1A1A1A" },
+    shu:     { name: "Seton Hall",      primary: "#0060A9", accent: "#8D9093", accentText: "#1A1A1A" },
+    ucd:     { name: "UC Davis",        primary: "#022851", accent: "#FFBF00", accentText: "#1A1A1A" },
+    ue:      { name: "Evansville",      primary: "#4C2683", accent: "#F68B1F", accentText: "#1A1A1A" },
+    idaho:   { name: "Idaho",           primary: "#191919", accent: "#F1B300", accentText: "#1A1A1A" },
+    utrgv:   { name: "UTRGV",           primary: "#CB4900", accent: "#646469", accentText: "#FFFFFF" },
+    western: { name: "Western Colorado",primary: "#C41230", accent: "#565A5C", accentText: "#FFFFFF" }
   };
   function applyBranding() {
     var key = (new URLSearchParams(window.location.search).get("school") || "agp").toLowerCase();
     var cfg = SCHOOLS[key] || SCHOOLS.agp;
     document.documentElement.style.setProperty("--primary", cfg.primary);
     document.documentElement.style.setProperty("--accent", cfg.accent);
+    if (cfg.accentText) document.documentElement.style.setProperty("--accent-text", cfg.accentText);
     document.querySelector('meta[name="theme-color"]').setAttribute("content", cfg.primary);
     if (cfg.name) document.getElementById("brandSchool").textContent = cfg.name + " Athletics";
   }

@@ -46,7 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
 
 /* buttons */
 .btn{display:block;width:100%;padding:13px 16px;margin-top:10px;border:0;border-radius:11px;
-  background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer;text-align:center;
+  background:var(--accent);color:var(--accent-text,#fff);font-size:15px;font-weight:800;cursor:pointer;text-align:center;
   text-decoration:none;font-family:inherit}
 .btn:disabled{opacity:.42;cursor:not-allowed}
 .btn.dark{background:var(--primary)}
