@@ -26,7 +26,10 @@
     ue:      { name: "Evansville",      primary: "#4C2683", accent: "#F68B1F", accentText: "#1A1A1A" },
     idaho:   { name: "Idaho",           primary: "#191919", accent: "#F1B300", accentText: "#1A1A1A" },
     utrgv:   { name: "UTRGV",           primary: "#CB4900", accent: "#646469", accentText: "#FFFFFF" },
-    western: { name: "Western Colorado",primary: "#C41230", accent: "#565A5C", accentText: "#FFFFFF" }
+    western: { name: "Western Colorado",primary: "#C41230", accent: "#565A5C", accentText: "#FFFFFF" },
+    etsu:    { name: "East Tennessee State", primary: "#041E42", accent: "#FFC72C", accentText: "#1A1A1A" },
+    eku:     { name: "Eastern Kentucky", primary: "#861F41", accent: "#FFC658", accentText: "#1A1A1A" },
+    uri:     { name: "Rhode Island",    primary: "#002147", accent: "#2277B3", accentText: "#FFFFFF" }
   };
 
   function applyBranding() {
